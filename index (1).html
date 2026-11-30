@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>With Lujeng 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6e3e6;--bg2:#e9d3e8;--paper:#fffaf5;--wine:#5a2a3a;--rose:#e58ca0;--line:#e7c9cf}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--wine);font-family:'Caveat',cursive}
+.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+.scr.on{display:flex}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic}
+/* loading */
+#load{background:radial-gradient(circle at 20% 15%,#ffd9e2,transparent 55%),radial-gradient(circle at 85% 85%,#d9c4ee,transparent 55%),linear-gradient(160deg,#fbeaee,#efdcf0);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;animation:bl 9s ease-in-out infinite alternate}
+.b1{width:230px;height:230px;background:#f7a8bc;top:-70px;left:-70px}
+.b2{width:270px;height:270px;background:#cdb4ee;bottom:-90px;right:-90px;animation-delay:-4s}
+@keyframes bl{to{transform:translate(30px,40px) scale(1.15)}}
+.lt{font-size:clamp(36px,10vw,50px);font-weight:600;margin-bottom:6px}
+.ls{font-size:26px;opacity:.75;margin-bottom:34px}
+#hw{width:150px;position:relative;transition:transform .7s,opacity .7s;z-index:2}
+#hw svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px #e58ca066)}
+#hw.ready{cursor:pointer;animation:beat 2.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#pct{font-size:32px;margin-top:22px;min-height:44px;transition:opacity .4s;z-index:2}
+.spk{position:absolute;color:#fff;font-size:18px;animation:tw 3s ease-in-out infinite;text-shadow:0 0 8px #e58ca0}
+@keyframes tw{50%{opacity:.2;transform:scale(.5) rotate(40deg)}}
+/* notebook */
+#note{display:none;overflow:hidden;padding:0;justify-content:flex-start;align-items:flex-start;background:radial-gradient(ellipse at 50% 40%,#f7dfd0,#ebc6b4)}
+#note::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#6b3d3040 100%)}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .25s linear,filter 1.6s;will-change:transform}
+#cam.blur{filter:blur(7px)}
+#sheet{position:absolute;left:-1518px;top:-1518px;width:4000px;height:4000px;background:repeating-linear-gradient(transparent 0 44px,#b3897a99 44px 46px)}
+#paper{position:relative;width:min(88vw,520px);min-height:70vh;padding:46px 30px 60px 40px;font-family:'Gaegu',cursive;font-weight:700;color:#4b4039;font-size:38px;line-height:46px;text-align:left}
+.ln{min-height:46px;white-space:pre}
+.hand{position:absolute;left:0;top:-210px;width:230px;fill:none;stroke:#3a3330;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hand path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 4s ease-in-out .3s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+/* envelope */
+#envScr{background:transparent;pointer-events:none}
+#envScr.on{pointer-events:auto}
+#env{position:relative;width:min(78vw,320px);height:min(52vw,213px);cursor:pointer;transition:transform .8s}
+#env .b{position:absolute;inset:0;background:#f3b8c4;border-radius:8px;box-shadow:0 18px 40px #5a2a3a44}
+#env .f{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#f7cbd4 50%,#f7cbd4 50%);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s;z-index:3;background:#efa2b3}
+#env .l{position:absolute;inset:0;border-radius:8px;background:#e58ca0;clip-path:polygon(0 100%,50% 40%,100% 100%);z-index:2}
+#env .s{position:absolute;left:50%;top:50%;transform:translate(-50%,-70%);font-size:40px;z-index:4;transition:opacity .3s}
+#env.open .f{transform:rotateX(180deg);z-index:0}
+#env.open .s{opacity:0}
+#env.shake{animation:shk .35s}
+@keyframes shk{25%{transform:rotate(-5deg) scale(1.04)}75%{transform:rotate(5deg) scale(1.04)}}
+#env.fly{transition:transform 1.4s cubic-bezier(.6,-.3,.9,.4);transform:translate(40vw,-130vh) rotate(35deg) scale(.5)}
+#hint{margin-top:30px;font-size:28px}
+/* deck */
+#deckScr{background:rgba(246,227,230,.0)}
+#deck{position:relative;width:min(84vw,340px);height:min(120vw,480px);max-height:68vh}
+.card{position:absolute;inset:0;background:var(--paper);border-radius:14px;box-shadow:0 14px 34px #5a2a3a33;padding:14px;transition:transform .6s cubic-bezier(.3,.8,.3,1),opacity .6s;overflow:hidden}
+.card.txt{padding:34px 26px;font-size:30px;line-height:1.3;text-align:left;overflow:auto;background:var(--paper) repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);line-height:40px}
+.card .ph{width:100%;height:100%;border-radius:8px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#f7cbd4,#d9c4ee)}
+.card .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:28px;color:#fff;text-shadow:0 2px 8px #0008}
+#nav{display:flex;gap:14px;margin-top:26px}
+button{font-family:inherit;font-size:26px;border:0;border-radius:99px;padding:6px 28px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 6px 14px #e58ca066}
+button.g{background:#fff9;color:var(--wine);box-shadow:none}
+button:disabled{opacity:.4}
+/* finish */
+#fin h1{font-size:clamp(40px,12vw,70px);font-weight:700}
+#fin p{font-size:30px;margin-top:10px;max-width:340px}
+.fl{position:fixed;bottom:-40px;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div class="scr on" id="load">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <h1 class="lt serif">untuk kamu</h1>
+  <p class="ls">ada sesuatu yang lagi disiapin…</p>
+  <div id="hw"><svg viewBox="0 0 100 90">
+    <defs><clipPath id="hc"><path d="M50 85C20 62 4 46 4 28 4 14 14 5 27 5c9 0 18 5 23 13C55 10 64 5 73 5c13 0 23 9 23 23 0 18-16 34-46 57z"/></clipPath>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a8bc"/><stop offset="1" stop-color="#e5668a"/></linearGradient></defs>
+    <path d="M50 85C20 62 4 46 4 28 4 14 14 5 27 5c9 0 18 5 23 13C55 10 64 5 73 5c13 0 23 9 23 23 0 18-16 34-46 57z" fill="#fff" fill-opacity=".65"/>
+    <g clip-path="url(#hc)"><rect id="hf" x="0" y="90" width="100" height="90" fill="url(#gg)"/></g>
+    <path d="M50 85C20 62 4 46 4 28 4 14 14 5 27 5c9 0 18 5 23 13C55 10 64 5 73 5c13 0 23 9 23 23 0 18-16 34-46 57z" fill="none" stroke="#e58ca0" stroke-width="1.6"/>
+  </svg></div>
+  <div id="pct" class="serif">0%</div>
+</div>
+
+<div class="scr" id="note"><div id="cam"><div id="sheet"></div><div id="paper"><svg class="hand" viewBox="0 0 200 200"><path pathLength="1" d="M122 8 L142 24 L62 108 L36 118 L42 92 Z M122 8 L112 22 M142 24 L130 36"/><path pathLength="1" d="M36 118 C10 130 0 150 8 170 C20 195 60 192 92 176 C122 160 130 132 100 122 C86 117 72 120 62 108 M22 160 q10 -16 22 0 M42 170 q10 -16 22 0"/></svg></div></div></div>
+
+<div class="scr" id="envScr">
+  <div id="env"><div class="b"></div><div class="l"></div><div class="f"></div><div class="s">💗</div></div>
+  <p id="hint">ketuk amplopnya 4x (0/4)</p>
+</div>
+
+<div class="scr" id="deckScr">
+  <div id="deck"></div>
+  <div id="nav"><button class="g" id="prev">←</button><button id="next">Lanjut →</button></div>
+</div>
+
+<div class="scr" id="fin">
+  <h1 class="serif">Teruntuk kamu ❤️‍🩹</h1>
+  <p>Bersamamu dan tidak bersamamu adalah satu-satunya cara aku mengukur waktu</p>
+</div>
+
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+
+<script>
+/* ====== EDIT BAGIAN INI ====== */
+const CONFIG = {
+  // Teks yang diketik di buku, per potongan: [detik mulai, detik selesai, "teks", lanjut di baris yang sama?]
+  // GANTI teks "(lirik …)" dengan liriknya. Waktu sudah sesuai catatanmu; potongan akhir bebas diatur.
+  lyrics: [
+    [0,   4.5, "I don't know where to start"],
+    [4.5, 10,  "But to show you the shape"],
+    [10,  13,  "of my heart"],
+    [16,  18,  "I'm lookin' back"],
+    [18,  20,  " i never wanna play", true],
+    [20,  24,  "the same old part"],
+    [24,  27,  " keep you in the dark", true],
+    [27,  30,  "now let me show you the shape of my heart"],
+    [30,  33,  "Looking back on the things I've done"],
+    [33,  37,  "I was trying to be someone"],
+    [37,  40,  "( played my part)"],
+    [40,  44,  "(lirik 12)"],
+    [44,  48,  "(lirik 13)"]
+  ],
+  envelopeAt: 15000, // amplop muncul + buku nge-blur (ms), lirik tetap lanjut diketik di belakang
+  // Isi surat: satu item = satu slide
+  letters: [
+    "Kamu adalah bait terindah dalam puisi hidupku. Setiap hembusan nafasku selalu berbisik namamu.",
+    "Kalau hati ini taman, kamu adalah bunga yang selalu mekar",
+    "Kamu adalah alasan aku tersenyum tanpa sebab setiap hari"
+  ],
+  // Foto (taruh di folder photos/). Bisa tambah/kurangi.
+  photos: [
+    {src:"photos/1.jpg", cap:"Kita 💗"},
+    {src:"photos/2.jpg", cap:"Hari itu"},
+    {src:"photos/3.jpg", cap:"Favoritku"}
+  ],
+};
+/* ============================= */
+
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$(id).style.display='flex'};
+document.querySelectorAll('.scr').forEach(s=>s.style.display='');
+const song=$('song');
+
+/* 1. Loading */
+const hw=$('hw'),hf=$('hf');
+for(let i=0;i<7;i++){const k=document.createElement('span');k.className='spk';k.textContent='✦';k.style.left=(8+Math.random()*84)+'%';k.style.top=(8+Math.random()*84)+'%';k.style.animationDelay=(Math.random()*3)+'s';$('load').appendChild(k)}
+let p=0;
+const iv=setInterval(()=>{
+  p=Math.min(100,p+Math.random()*7+2);
+  $('pct').textContent=Math.floor(p)+'%';hf.setAttribute('y',90-90*p/100);
+  if(p>=100){clearInterval(iv);setTimeout(()=>{hw.classList.add('ready');$('pct').textContent='ketuk hatinya ✨'},300)}
+},150);
+hw.onclick=()=>{
+  if(!hw.classList.contains('ready'))return;
+  song.currentTime=0;song.play().catch(()=>{});
+  hw.style.animation='none';hw.style.transform='scale(8)';hw.style.opacity=0;$('pct').style.opacity=0;
+  setTimeout(startNote,650);
+};
+
+/* 2. Buku tulis: lirik diketik sesuai waktu, kamera geser halus (tanpa zoom) */
+let noteRun=false;
+function startNote(){
+  show('note');$('note').style.display='flex';noteRun=true;
+  const paper=$('paper'),cam=$('cam'),W=innerWidth,H=innerHeight,SC=2;
+  cam.style.transition='filter 1.6s';
+  const segs=CONFIG.lyrics.map(a=>({s:a[0]*1000,e:a[1]*1000,t:a[2],c:!!a[3],n:0,ln:null}));
+  const t0=performance.now();let prev=t0,cx=null,cy=null,last=null,blurred=false;
+  function frame(now){
+    if(!noteRun)return;
+    const el=now-t0,dt=Math.min(.05,(now-prev)/1000);prev=now;
+    segs.forEach((g,i)=>{
+      if(el<g.s)return;
+      if(!g.ln){
+        g.ln=(g.c&&i>0&&segs[i-1].ln)?segs[i-1].ln:Object.assign(document.createElement('div'),{className:'ln'});
+        if(!g.ln.parentNode)paper.appendChild(g.ln);
+      }
+      const target=Math.floor(Math.min(1,(el-g.s)/(g.e-g.s))*g.t.length);
+      while(g.n<target){const sp=document.createElement('span');sp.textContent=g.t[g.n];g.ln.appendChild(sp);last=sp;g.n++}
+    });
+    if(!blurred&&el>=CONFIG.envelopeAt){blurred=true;cam.classList.add('blur');setTimeout(startEnvelope,500)}
+    const bx=last?last.offsetLeft+last.offsetWidth:40;
+    const by=last?last.parentNode.offsetTop+23:40;
+    const tx=W/2-bx*SC, ty=H*0.42-by*SC;
+    if(cx===null){cx=tx;cy=ty}
+    const k=1-Math.exp(-dt*2.2);
+    cx+=(tx-cx)*k;cy+=(ty-cy)*k;
+    cam.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) scale(${SC})`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* 3. Amplop: 4x ketuk */
+let taps=0;
+function startEnvelope(){
+  $('envScr').style.display='flex';$('envScr').classList.add('on');
+  $('envScr').style.zIndex=5;
+  $('env').style.animation='';
+}
+$('env').onclick=()=>{
+  if($('env').classList.contains('open')||$('env').classList.contains('fly'))return;
+  taps++;$('hint').textContent=`ketuk amplopnya 4x (${taps}/4)`;
+  $('env').classList.remove('shake');void $('env').offsetWidth;$('env').classList.add('shake');
+  if(taps>=4){
+    $('env').classList.add('open');$('hint').textContent='💌';
+    $('note').style.transition='opacity .8s';$('note').style.opacity=0;
+    setTimeout(()=>{$('envScr').style.opacity=0;$('envScr').style.transition='opacity .6s';
+      setTimeout(()=>{$('envScr').classList.remove('on');$('envScr').style.display='none';openDeck()},600)},900);
+  }
+};
+
+/* 4. Deck: surat + foto */
+let idx=0,cards=[];
+function openDeck(){
+  noteRun=false;
+  $('note').classList.remove('on');$('note').style.display='none';
+  const deck=$('deck');
+  CONFIG.letters.forEach(t=>{const L=document.createElement('div');L.className='card txt';L.textContent=t;cards.push(L)});
+  CONFIG.photos.forEach(ph=>{
+    const c=document.createElement('div');c.className='card';
+    const img=new Image();img.className='ph';img.src=ph.src;img.alt=ph.cap;
+    img.onerror=()=>{const d=document.createElement('div');d.className='ph';d.textContent='🌸';img.replaceWith(d)};
+    c.appendChild(img);const cp=document.createElement('div');cp.className='cap';cp.textContent=ph.cap;c.appendChild(cp);
+    cards.push(c)});
+  cards.slice().reverse().forEach(c=>deck.appendChild(c));
+  $('deckScr').style.display='flex';$('deckScr').classList.add('on');
+  deck.animate([{transform:'translateY(60px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'ease-out'});
+  render();
+}
+function render(){
+  cards.forEach((c,j)=>{
+    const d=j-idx;
+    if(d<0){c.style.transform='translateX(-130%) rotate(-12deg)';c.style.opacity=0}
+    else{c.style.transform=`translateY(${d*12}px) scale(${1-d*.05}) rotate(${d?(d%2?2:-2)*d:0}deg)`;c.style.opacity=d>3?0:1;c.style.zIndex=99-d}
+  });
+  $('prev').disabled=idx===0;
+  $('next').textContent=idx===cards.length-1?'Selesai 💌':'Lanjut →';
+}
+$('prev').onclick=()=>{if(idx>0){idx--;render()}};
+$('next').onclick=()=>{if(idx<cards.length-1){idx++;render()}else finish()};
+let sx=0;const dk=$('deck');
+dk.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+dk.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(dx<-40)$('next').click();else if(dx>40)$('prev').click()});
+
+/* 5. Amplop keluar layar + penutup */
+function finish(){
+  $('deckScr').style.transition='opacity .7s';$('deckScr').style.opacity=0;
+  setTimeout(()=>{
+    $('deckScr').classList.remove('on');$('deckScr').style.display='none';
+    const e=$('env');e.classList.remove('open','shake');
+    const s=$('envScr');s.style.opacity=1;s.style.display='flex';s.classList.add('on');$('hint').textContent='';
+    setTimeout(()=>{e.classList.add('fly');setTimeout(()=>{s.classList.remove('on');s.style.display='none';end()},1300)},500);
+  },700);
+}
+function end(){
+  show('fin');
+  setInterval(()=>{
+    const h=document.createElement('div');h.className='fl';h.textContent=['💗','🌸','✨','💌'][Math.random()*4|0];
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*26)+'px';
+    h.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000);
+  },350);
+}
+</script>
+</body>
+</html>
